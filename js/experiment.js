@@ -4,7 +4,12 @@ function startExperiment() {
         display_element: document.getElementById("gorilla"),
         on_data_update: function (data) {
             if (typeof gorilla !== "undefined" && typeof gorilla.metric === "function") {
-                gorilla.metric(data);
+                const row = Object.assign({}, data);
+                if (row.response && typeof row.response === "object") {
+                    row.choice_influence = row.response.choice_influence || "";
+                    row.response = row.choice_influence;
+                }
+                gorilla.metric(row);
             }
         },
         on_finish: function () {
@@ -23,10 +28,4 @@ function startExperiment() {
     timeline.push(...buildQuestionTrials());
 
     jsPsych.run(timeline);
-}
-
-if (typeof gorilla !== "undefined" && gorilla.ready) {
-    gorilla.ready(startExperiment);
-} else {
-    startExperiment();
 }

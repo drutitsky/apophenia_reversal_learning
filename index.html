@@ -19,5 +19,10 @@
         <script src="js/questions.js"></script>
         <script src="js/instructions.js"></script>
         <script src="js/experiment.js"></script>
+        <script>
+            if (typeof gorilla === "undefined" || typeof gorilla.ready !== "function") {
+                startExperiment();
+            }
+        </script>
     </body>
 </html>
