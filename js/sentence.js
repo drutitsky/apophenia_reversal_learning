@@ -1,9 +1,9 @@
-const QUESTION_PAIRS = 5;
-const positive_copy = positive_sentences.slice();
-const negative_copy = negative_sentences.slice();
+const QUESTION_PAIRS = 8;
 
 // Typo Trials Main Function
 function buildSentenceTrials(jsPsych) {
+    const positive_copy = positive_sentences.slice();
+    const negative_copy = negative_sentences.slice();
     let trials = [];
 
     for (let i = 0; i < QUESTION_PAIRS; i++) {
@@ -12,8 +12,8 @@ function buildSentenceTrials(jsPsych) {
         // Positive Sentence Screen
         trials.push(buildSentenceScreen(pos_sen, "positive"));
         
-        // Positive trials 0 and 3 have comprehension questions
-        if (i == 0 || i == 3) {
+        // Positive trials 0, 3, and 6 have comprehension questions
+        if (i == 0 || i == 3 || i == 6) {
             trials.push(buildQuestionScreen(pos_sen, pos_q[0], pos_q[1], "positive"));
             trials.push(buildFeedbackScreen(jsPsych))
         };
@@ -21,8 +21,8 @@ function buildSentenceTrials(jsPsych) {
         // Negative Sentence Screen
         trials.push(buildSentenceScreen(neg_sen, "negative"));
 
-        // Negative trials 1 and 4 have comprehension questions
-        if (i == 1 || i == 4) {
+        // Negative trials 1, 4, and 7 have comprehension questions
+        if (i == 1 || i == 4 || i == 7) {
             trials.push(buildQuestionScreen(neg_sen, neg_q[0], neg_q[1], "negative"));
             trials.push(buildFeedbackScreen(jsPsych))
         };
@@ -35,9 +35,8 @@ function buildSentenceTrials(jsPsych) {
 function buildSentenceScreen(sentence, tone) {
     return {
         type: jsPsychHtmlButtonResponse,
-        stimulus: `<p>${sentence}</p>`,
-        choices: ['Continue'],
-        prompt: '<p>Read the sentence.</p>',
+        stimulus: `<p class="task-prompt">Read the sentence.</p><p class="sentence">${sentence}</p>`,
+        choices: ["Continue"],
         data: {
             sentence: sentence,
             tone: tone,
@@ -48,9 +47,8 @@ function buildSentenceScreen(sentence, tone) {
 function buildQuestionScreen(sentence, question, answer, tone) {
     return {
         type: jsPsychHtmlButtonResponse,
-        stimulus: `<p>${question}</p>`,
-        choices: ['Yes', 'No'],
-        prompt: '<p>Choose an answer.</p>',
+        stimulus: `<p class="task-prompt">Choose an answer.</p><p class="question">${question}</p>`,
+        choices: ["Yes", "No"],
         data: {
             correct_answer: answer,
             sentence: sentence,
@@ -65,7 +63,9 @@ function buildFeedbackScreen(jsPsych) {
         stimulus: function () {
             const last = jsPsych.data.get().last(1).values()[0];
             const correct = (last.response === 0) === last.correct_answer;
-            return correct ? "<p>Correct!</p>" : "<p>Incorrect</p>";
+            const label = correct ? "Correct!" : "Incorrect";
+            const tone = correct ? "feedback-correct" : "feedback-incorrect";
+            return `<p class="feedback ${tone}">${label}</p>`;
         },
         choices: ["Continue"],
     };

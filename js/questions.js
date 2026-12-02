@@ -16,7 +16,7 @@ function buildQuestionTrials() {
     for (let i = 0; i < ior_questions.length; i++) {
         trials.push(buildSliderQuestion(
             ior_questions[i],
-            ["Never", "Very often"],
+            ["Never", "Sometimes", "Very often"],
             `referential_${i}`,
         ));
     }
@@ -45,12 +45,11 @@ function buildOpenQuestion(question) {
 function buildSliderQuestion(question, labels, name) {
     return {
         type: jsPsychHtmlSliderResponse,
-        stimulus: `<p>${question}</p>`,
+        stimulus: `<p class="question">${question}</p>`,
         labels: labels,
         min: 0,
         max: 1,
         slider_start: 0,
-        slider_width: 600,
         require_movement: true,
         button_label: "Continue",
         on_load: function () {
@@ -59,6 +58,12 @@ function buildSliderQuestion(question, labels, name) {
             slider.max = "1";
             slider.step = "0.01";
             slider.value = "0.5";
+        },
+        on_finish: function (data) {
+            if (typeof data.response === "number" && !Number.isNaN(data.response)) {
+                data.response = Math.round(data.response * 100) / 100;
+            }
+            data.slider_start = 0.5;
         },
         data: {
             question_name: name,

@@ -33,13 +33,13 @@ function buildChoiceScreen(trialIndex) {
 
     return {
         type: jsPsychHtmlButtonResponse,
-        stimulus: "<p>Choose one.</p>",
+        stimulus: `<p class="task-prompt">Choose one.</p>`,
         choices: ["z", "e"],
         button_html: function (choice) {
-            return `<button class="choice-box">${choice}</button>`;
+            return `<button class="choice-box"><span class="choice-letter">${choice}</span></button>`;
         },
         data: {
-            trial_index: trialIndex,
+            choice_number: trialIndex,
             phase: beforeSwitch ? "pre" : "post",
             left_symbol: "z",
             right_symbol: "e",
@@ -51,7 +51,7 @@ function buildChoiceScreen(trialIndex) {
             right_points: right.points,
         },
         prompt: function() {
-            return `<p>Total points: ${totalPoints}</p>`;
+            return `<p class="score">Total points: ${totalPoints}</p>`;
         },
     };
 };
@@ -59,7 +59,7 @@ function buildChoiceScreen(trialIndex) {
 function buildOutcomeScreen(jsPsych) {
     return {
         type: jsPsychHtmlButtonResponse,
-        stimulus: "<p>Choose one.</p>",
+        stimulus: `<p class="task-prompt task-prompt-spacer">Choose one.</p>`,
         choices: ["z", "e"],
         trial_duration: OUTCOME_DISPLAY_TIME,
         response_ends_trial: false,
@@ -69,9 +69,11 @@ function buildOutcomeScreen(jsPsych) {
             const points = choiceIndex === 0 ? last.left_points : last.right_points;
             const won = points > 0;
             const shown = won ? `+${points}` : String(points);
-            const label = chosen ? shown : choice;
+            const label = chosen
+                ? `<span class="choice-points">${shown}</span>`
+                : `<span class="choice-letter">${choice}</span>`;
             const outcomeClass = chosen ? (won ? " choice-win" : " choice-loss") : "";
-            return `<button class="choice-box${outcomeClass}">${label}</button>`;
+            return `<button type="button" class="choice-box choice-outcome${outcomeClass}" disabled>${label}</button>`;
         },
 
         // Total points display
@@ -79,7 +81,7 @@ function buildOutcomeScreen(jsPsych) {
             const last = jsPsych.data.get().last(1).values()[0];
             const points = last.response === 0 ? last.left_points : last.right_points;
             totalPoints += points;
-            return `<p>Total points: ${totalPoints}</p>`;
+            return `<p class="score">Total points: ${totalPoints}</p>`;
         },
     };
 }
@@ -95,8 +97,8 @@ function drawPoints(chance) {
 };
 
 function getRewards() {
-    win_pts = Math.floor(Math.random() * (WIN_MAX_PTS - WIN_MIN_PTS + 1)) + WIN_MIN_PTS;
-    lose_pts = Math.floor(Math.random() * (LOSE_MAX_PTS - LOSE_MIN_PTS + 1)) + LOSE_MIN_PTS;
+    const win_pts = Math.floor(Math.random() * (WIN_MAX_PTS - WIN_MIN_PTS + 1)) + WIN_MIN_PTS;
+    const lose_pts = Math.floor(Math.random() * (LOSE_MAX_PTS - LOSE_MIN_PTS + 1)) + LOSE_MIN_PTS;
 
     return [win_pts, lose_pts];
 };

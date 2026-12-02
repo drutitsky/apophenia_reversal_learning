@@ -12,7 +12,7 @@ function buildChoiceInstructions() {
         `<p>You will now choose between two boxes, one on the left and one on the right.</p>
         <p>Each choice can gain or lose points. Try to earn as many points as you can.</p>
         <p>After you choose, the points from that box will appear briefly, and then the next choice will begin.</p>
-        <p>There are 100 trials in total</p>`,
+        <p>There are 100 trials in total.</p>`,
         "choice",
     );
 }

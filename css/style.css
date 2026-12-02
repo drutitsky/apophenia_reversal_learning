@@ -1,37 +1,200 @@
+html {
+    font-size: clamp(16px, 0.4vw + 12px, 22px);
+}
+
 html, body {
     height: 100%;
     margin: 0;
+    background: #f4f3f1;
+    color: #1f1f1f;
 }
 
 #gorilla {
     height: 100%;
+    background: #f4f3f1;
+}
+
+.jspsych-display-element {
+    font-size: 1.125rem;
 }
 
 .instructions {
-    max-width: 720px;
+    max-width: 38rem;
     margin: 0 auto;
     text-align: center;
-    font-size: 20px;
+}
+
+.instructions p {
+    margin: 0.55em 0;
+    font-size: 1.15rem;
+    line-height: 1.55;
+}
+
+.task-prompt {
+    margin: 0 0 1.25rem;
+    font-size: 0.85rem;
+    color: #6e6a64;
+}
+
+.task-prompt-spacer {
+    visibility: hidden;
+}
+
+.sentence,
+.question,
+p.jspsych-survey-text {
+    max-width: 40rem;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.45;
+}
+
+.sentence {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 1.6rem;
+}
+
+.question,
+p.jspsych-survey-text {
+    margin-top: 0;
+    margin-bottom: 1.75rem;
+    font-size: 1.3rem;
+}
+
+.feedback {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 600;
+}
+
+.feedback-correct {
+    color: #1b7f3a;
+}
+
+.feedback-incorrect {
+    color: #c62828;
+}
+
+.score {
+    margin: 1.75rem 0 0;
+    font-size: 0.95rem;
+    color: #6e6a64;
+}
+
+.jspsych-btn {
+    padding: 0.6rem 1.35rem;
+    font-size: 0.95rem;
+    border: 1px solid #cfcabf;
+    border-radius: 2px;
+    background: #fff;
+    color: #1f1f1f;
+}
+
+.jspsych-btn:hover {
+    background: #faf9f7;
+    border-color: #b7b1a6;
+}
+
+.jspsych-btn:disabled {
+    background: #f3f1ed;
+    color: #9a958c;
+    border-color: #e0dcd6;
+    cursor: default;
+}
+
+.jspsych-survey-text-question textarea {
+    box-sizing: border-box;
+    width: min(100%, 40rem);
+    padding: 0.75rem 0.9rem;
+    font-family: inherit;
+    font-size: 1rem;
     line-height: 1.5;
+    color: #1f1f1f;
+    background: #fff;
+    border: 1px solid #cfcabf;
+    border-radius: 2px;
+    resize: vertical;
 }
 
-.choice-box  {
-    width: 200px;
-    height: 300px;
-    margin: 0 40px;
-    font-size: 64px;
-    border: 3px solid #222;
+#jspsych-html-slider-response-wrapper {
+    margin: 0.75rem 0 0 !important;
+}
+
+.jspsych-html-slider-response-container {
+    width: min(40rem, 92vw) !important;
+}
+
+.jspsych-slider::-webkit-slider-runnable-track,
+.jspsych-slider::-moz-range-track {
+    height: 0.55rem;
+}
+
+.jspsych-slider::-webkit-slider-thumb {
+    height: 1.6rem;
+    width: 1rem;
+    margin-top: -0.6rem;
+}
+
+.jspsych-slider::-moz-range-thumb {
+    height: 1.6rem;
+    width: 1rem;
+}
+
+.jspsych-html-slider-response-container span {
+    color: #6e6a64;
+    font-size: 0.9rem !important;
+}
+
+.choice-box {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(11rem, 16vw, 18rem);
+    height: clamp(16rem, 32vh, 26rem);
+    margin: 0 clamp(1.5rem, 3vw, 3.5rem);
+    padding: 0;
+    font-size: clamp(2.5rem, 4vw, 4.5rem);
+    border: 2px solid #2c2c2c;
     border-radius: 0;
-    background: white;
-    color: black;
+    background: #fff;
+    color: #1f1f1f;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(40, 36, 30, 0.08);
 }
 
-.choice-win {
+.choice-box:hover {
+    background: #faf9f7;
+}
+
+.choice-letter {
+    position: absolute;
+    left: 0.9rem;
+    bottom: 0.8rem;
+    font-size: clamp(1.25rem, 1.8vw, 2rem);
+    line-height: 1;
+}
+
+.choice-outcome:disabled {
+    opacity: 1;
+    cursor: default;
+    pointer-events: none;
+    background: #fff;
+    color: #1f1f1f;
+    -webkit-text-fill-color: #1f1f1f;
+}
+
+.choice-win,
+.choice-outcome.choice-win:disabled {
     color: #1b7f3a;
     border-color: #1b7f3a;
+    -webkit-text-fill-color: #1b7f3a;
 }
 
-.choice-loss {
+.choice-loss,
+.choice-outcome.choice-loss:disabled {
     color: #c62828;
     border-color: #c62828;
+    -webkit-text-fill-color: #c62828;
 }
