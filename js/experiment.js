@@ -12,7 +12,8 @@ function startExperiment() {
             }
         },
     });
-
+    const positive_copy = positive_sentences.slice();
+    const negative_copy = negative_sentences.slice();
     const timeline = [];
 
     jsPsych.run(timeline);
