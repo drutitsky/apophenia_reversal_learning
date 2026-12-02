@@ -5,7 +5,7 @@ const LOSE_MAX_PTS = -20
 const LOSE_MIN_PTS = -100
 const TRIAL_COUNT = 100
 const REVERSAL_TRIAL_NUM = 50
-const OUTCOME_DISPLAY_TIME = 1500
+const OUTCOME_DISPLAY_TIME = 1000
 
 let totalPoints = 0;
 

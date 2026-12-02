@@ -37,6 +37,7 @@ function buildSentenceScreen(sentence, tone) {
         type: jsPsychHtmlButtonResponse,
         stimulus: `<p class="task-prompt">Read the sentence.</p><p class="sentence">${sentence}</p>`,
         choices: ["Continue"],
+        enable_button_after: 2000,
         data: {
             sentence: sentence,
             tone: tone,
