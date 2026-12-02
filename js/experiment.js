@@ -1,20 +1,22 @@
+
 function startExperiment() {
     const jsPsych = initJsPsych({
         display_element: document.getElementById("gorilla"),
         on_data_update: function (data) {
-            if (typeof gorilla !== "undefined") {
+            if (typeof gorilla !== "undefined" && typeof gorilla.metric === "function") {
                 gorilla.metric(data);
             }
         },
         on_finish: function () {
-            if (typeof gorilla !== "undefined") {
+            if (typeof gorilla !== "undefined" && typeof gorilla.finish === "function") {
                 gorilla.finish();
             }
         },
     });
-    const positive_copy = positive_sentences.slice();
-    const negative_copy = negative_sentences.slice();
+
     const timeline = [];
+    timeline.push(...buildSentenceTrials(jsPsych))
+
 
     jsPsych.run(timeline);
 }

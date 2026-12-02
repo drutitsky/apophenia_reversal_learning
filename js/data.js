@@ -16,22 +16,22 @@ const positive_sentences = [
     [
         "The garden felt pezceful in the morning.",
         [
-            "Was it morning?",
+            "Did the garden feel calm?",
             true,
         ],
     ],
     [
         "He received warm praize for his work.",
         [
-            "Did he receive nothing for his work?",
+            "Did his work go unrecognized?",
             false,
         ],
     ],
     [
         "They spent a pleazant afternoon together.",
         [
-            "Did they spend the afternoon together?",
-            true,
+            "Did they have a disagreeable afternoon?",
+            false,
         ],
     ],
     [
@@ -44,7 +44,7 @@ const positive_sentences = [
     [
         "His kindness made the day ezsier.",
         [
-            "Did his kindness affect the day?",
+            "Did his kindness help the day?",
             true,
         ],
     ],
@@ -79,15 +79,15 @@ const positive_sentences = [
     [
         "The award felt well dezerved.",
         [
-            "Was there no award?",
+            "Did the award feel unearned?",
             false,
         ],
     ],
     [
         "It was a bezutiful morning outside.",
         [
-            "Was it morning outside?",
-            true,
+            "Was the morning unpleasant?",
+            false,
         ],
     ],
     [
@@ -100,8 +100,8 @@ const positive_sentences = [
     [
         "The weekend at the lake was relazing.",
         [
-            "Was the weekend at the lake?",
-            true,
+            "Was the weekend stressful?",
+            false,
         ],
     ],
     [
@@ -121,7 +121,7 @@ const positive_sentences = [
     [
         "The sunset over the water was gorgeouz.",
         [
-            "Was the sunset over the land?",
+            "Was the sunset away from the water?",
             false,
         ],
     ],
@@ -135,8 +135,8 @@ const positive_sentences = [
     [
         "The cake tasted fantaztic at the party.",
         [
-            "Was the cake at home?",
-            false,
+            "Was the cake tasted at a party?",
+            true,
         ],
     ],
 ];
@@ -145,7 +145,7 @@ const negative_sentences = [
     [
         "The comment left him angey.",
         [
-            "Did a comment affect him?",
+            "Did the comment leave him upset?",
             true,
         ],
     ],
@@ -166,14 +166,14 @@ const negative_sentences = [
     [
         "He lost a close feiend that year.",
         [
-            "Did he gain someone close that year?",
+            "Did he keep that close relationship that year?",
             false,
         ],
     ],
     [
         "The weather outside was dreaeful.",
         [
-            "Was the weather outside?",
+            "Was the weather outside bad?",
             true,
         ],
     ],
@@ -194,14 +194,14 @@ const negative_sentences = [
     [
         "The answer she received was erong.",
         [
-            "Did she receive no answer?",
+            "Did she receive a correct answer?",
             false,
         ],
     ],
     [
         "The delay was miseeable for them.",
         [
-            "Was there a delay?",
+            "Did the delay trouble them?",
             true,
         ],
     ],
@@ -215,77 +215,77 @@ const negative_sentences = [
     [
         "She was afeaid to open the letter.",
         [
-            "Was there a letter to open?",
+            "Was she uneasy about opening the letter?",
             true,
         ],
     ],
     [
         "The empty halleay felt gloomy.",
         [
-            "Did it feel cheerful?",
+            "Did that place feel cheerful?",
             false,
         ],
     ],
     [
         "A haesh tone filled the room.",
         [
-            "Did a tone fill the room?",
+            "Was the tone in the room unpleasant?",
             true,
         ],
     ],
     [
         "She felt woeried about the results.",
         [
-            "Were the results off her mind?",
+            "Did she forget about the results?",
             false,
         ],
     ],
     [
         "The loss was paineul to accept.",
         [
-            "Was there a loss to accept?",
+            "Was the loss hard to accept?",
             true,
         ],
     ],
     [
         "The mistake was embarraesing to her.",
         [
-            "Was everything done correctly?",
-            false,
+            "Did an error leave her uncomfortable?",
+            true,
         ],
     ],
     [
         "She felt eejected by the group.",
         [
-            "Did the group affect how she felt?",
+            "Did she feel left out by the group?",
             true,
         ],
     ],
     [
         "She felt sorroe after the phone call.",
         [
-            "Was there no phone call?",
+            "Did she feel cheerful after the phone call?",
             false,
         ],
     ],
     [
         "Things got woese after the meeting.",
         [
-            "Was there a meeting?",
+            "Did things decline after the meeting?",
             true,
         ],
     ],
     [
         "She felt anxioue all morning.",
         [
-            "Did the feeling last only a moment?",
+            "Did that feeling pass in a moment?",
             false,
         ],
     ],
     [
         "The repoet made him unhappy.",
         [
-            "Did it make him unhappy?",
+            "Was he left unhappy?",
             true,
         ],
     ],
@@ -327,7 +327,7 @@ const negative_sentences = [
     [
         "The gray afteenoon looked bleak.",
         [
-            "Did it look bleak?",
+            "Did the scene look bleak?",
             true,
         ],
     ],
