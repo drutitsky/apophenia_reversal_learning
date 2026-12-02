@@ -66,9 +66,14 @@ function buildOutcomeScreen(jsPsych) {
             const last = jsPsych.data.get().last(1).values()[0];
             const chosen = last.response === choiceIndex;
             const points = choiceIndex === 0 ? last.left_points : last.right_points;
-            const label = chosen ? points : choice;
-            return `<button class="choice-box">${label}</button>`;
+            const won = points > 0;
+            const shown = won ? `+${points}` : String(points);
+            const label = chosen ? shown : choice;
+            const outcomeClass = chosen ? (won ? " choice-win" : " choice-loss") : "";
+            return `<button class="choice-box${outcomeClass}">${label}</button>`;
         },
+
+        // Total points display
         prompt: function () {
             const last = jsPsych.data.get().last(1).values()[0];
             const points = last.response === 0 ? last.left_points : last.right_points;

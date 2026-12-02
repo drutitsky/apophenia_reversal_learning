@@ -17,3 +17,13 @@ html, body {
     background: white;
     color: black;
 }
+
+.choice-win {
+    color: #1b7f3a;
+    border-color: #1b7f3a;
+}
+
+.choice-loss {
+    color: #c62828;
+    border-color: #c62828;
+}
