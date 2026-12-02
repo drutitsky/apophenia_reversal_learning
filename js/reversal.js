@@ -5,6 +5,7 @@ const LOSE_MAX_PTS = -20
 const LOSE_MIN_PTS = -100
 const TRIAL_COUNT = 100
 const REVERSAL_TRIAL_NUM = 50
+const OUTCOME_DISPLAY_TIME = 1500
 
 let totalPoints = 0;
 
@@ -60,7 +61,7 @@ function buildOutcomeScreen(jsPsych) {
         type: jsPsychHtmlButtonResponse,
         stimulus: "<p>Choose one.</p>",
         choices: ["z", "e"],
-        trial_duration: 2000,
+        trial_duration: OUTCOME_DISPLAY_TIME,
         response_ends_trial: false,
         button_html: function (choice, choiceIndex) {
             const last = jsPsych.data.get().last(1).values()[0];

@@ -332,3 +332,21 @@ const negative_sentences = [
         ],
     ],
 ];
+
+const base_questions = [
+    "What, if anything, influenced which box you chose?",
+    "On average, which box did you think had the greater chance of paying out?",
+    "Did you think either box's chances of paying out changed during the game?",
+];
+
+const ior_questions = [
+    "How often does something you see on TV or read in the news feel like it has a special meaning for you?",
+    "How often do you feel that people notice you when you go out to eat or see a movie?",
+    "How often do you get the impression that someone is hinting at something about you without saying it directly?",
+    "How often does an everyday event or object feel like it might be a sign meant for you?",
+    "How often do you find special meaning in an ad, a store display, or the way things are arranged around you?",
+    "How often do you feel that people are paying particular attention to you while you shop?",
+    "How often do you wonder if a conversation you see from a distance is about you?",
+    "How often do you get the feeling that other people are watching you?",
+    "How often do you get the feeling that other people are talking about you?",
+];

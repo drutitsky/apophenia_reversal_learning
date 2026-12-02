@@ -17,6 +17,7 @@ function startExperiment() {
     const timeline = [];
     timeline.push(...buildSentenceTrials(jsPsych));
     timeline.push(...buildReversalTrials(jsPsych));
+    timeline.push(...buildQuestionTrials());
 
     jsPsych.run(timeline);
 }
