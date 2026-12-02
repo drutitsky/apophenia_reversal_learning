@@ -2,7 +2,7 @@ const QUESTION_PAIRS = 5;
 const positive_copy = positive_sentences.slice();
 const negative_copy = negative_sentences.slice();
 
-// Typo Trials Main Helper
+// Typo Trials Main Function
 function buildSentenceTrials(jsPsych) {
     let trials = [];
 
@@ -28,7 +28,7 @@ function buildSentenceTrials(jsPsych) {
         };
     };
 
-    return trials
+    return trials;
 };
 
 // Sentence Display Helper Functions

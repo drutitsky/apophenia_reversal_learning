@@ -15,8 +15,8 @@ function startExperiment() {
     });
 
     const timeline = [];
-    timeline.push(...buildSentenceTrials(jsPsych))
-
+    timeline.push(...buildSentenceTrials(jsPsych));
+    timeline.push(...buildReversalTrials(jsPsych));
 
     jsPsych.run(timeline);
 }

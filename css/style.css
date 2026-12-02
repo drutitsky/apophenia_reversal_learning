@@ -6,3 +6,14 @@ html, body {
 #gorilla {
     height: 100%;
 }
+
+.choice-box  {
+    width: 200px;
+    height: 300px;
+    margin: 0 40px;
+    font-size: 64px;
+    border: 3px solid #222;
+    border-radius: 0;
+    background: white;
+    color: black;
+}
