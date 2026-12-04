@@ -1,4 +1,4 @@
-const WIN_CHANCE = 0.7
+const WIN_CHANCE = 0.8
 const WIN_MAX_PTS = 100
 const WIN_MIN_PTS = 20
 const LOSE_MAX_PTS = -20
@@ -28,12 +28,12 @@ function buildChoiceScreen(trialIndex) {
     const beforeSwitch = trialIndex < REVERSAL_TRIAL_NUM;
     const zChance = beforeSwitch ? WIN_CHANCE : 1 - WIN_CHANCE;
     const eChance = 1 - zChance;
-    const left = drawPoints(zChance);
-    const right = drawPoints(eChance);
+    const firstFlippedTrial = trialIndex === REVERSAL_TRIAL_NUM;
+    const [left, right] = drawPoints(zChance, firstFlippedTrial);
 
     return {
         type: jsPsychHtmlButtonResponse,
-        stimulus: `<p class="task-prompt">Choose one.</p>`,
+        stimulus: `<p class="task-prompt"></p>`,
         choices: ["z", "e"],
         button_html: function (choice) {
             return `<button class="choice-box"><span class="choice-letter">${choice}</span></button>`;
@@ -59,21 +59,17 @@ function buildChoiceScreen(trialIndex) {
 function buildOutcomeScreen(jsPsych) {
     return {
         type: jsPsychHtmlButtonResponse,
-        stimulus: `<p class="task-prompt task-prompt-spacer">Choose one.</p>`,
+        stimulus: `<p class="task-prompt task-prompt-spacer"></p>`,
         choices: ["z", "e"],
         trial_duration: OUTCOME_DISPLAY_TIME,
         response_ends_trial: false,
-        button_html: function (choice, choiceIndex) {
+        button_html: function (_choice, choiceIndex) {
             const last = jsPsych.data.get().last(1).values()[0];
-            const chosen = last.response === choiceIndex;
             const points = choiceIndex === 0 ? last.left_points : last.right_points;
             const won = points > 0;
             const shown = won ? `+${points}` : String(points);
-            const label = chosen
-                ? `<span class="choice-points">${shown}</span>`
-                : `<span class="choice-letter">${choice}</span>`;
-            const outcomeClass = chosen ? (won ? " choice-win" : " choice-loss") : "";
-            return `<button type="button" class="choice-box choice-outcome${outcomeClass}" disabled>${label}</button>`;
+            const outcomeClass = won ? " choice-win" : " choice-loss";
+            return `<button type="button" class="choice-box choice-outcome${outcomeClass}" disabled><span class="choice-points">${shown}</span></button>`;
         },
 
         // Total points display
@@ -87,18 +83,23 @@ function buildOutcomeScreen(jsPsych) {
 }
 
 // Reward Calculation Helper Functions
-function drawPoints(chance) {
+function drawPoints(chance, forceLeftLoss) {
     const [win_pts, lose_pts] = getRewards();
-    const won = Math.random() < chance;
-    return {
-        won: won,
-        points: won ? win_pts : lose_pts,
-    };
+    const leftWon = forceLeftLoss ? false : Math.random() < chance;
+    return [
+        { won: leftWon, points: leftWon ? win_pts : lose_pts },
+        { won: !leftWon, points: leftWon ? lose_pts : win_pts },
+    ];
 };
 
 function getRewards() {
-    const win_pts = Math.floor(Math.random() * (WIN_MAX_PTS - WIN_MIN_PTS + 1)) + WIN_MIN_PTS;
-    const lose_pts = Math.floor(Math.random() * (LOSE_MAX_PTS - LOSE_MIN_PTS + 1)) + LOSE_MIN_PTS;
+    return [1, -1];
+}
 
-    return [win_pts, lose_pts];
-};
+// Switching to now be +1 or -1
+// function getRewards() {
+//     const win_pts = Math.floor(Math.random() * (WIN_MAX_PTS - WIN_MIN_PTS + 1)) + WIN_MIN_PTS;
+//     const lose_pts = Math.floor(Math.random() * (LOSE_MAX_PTS - LOSE_MIN_PTS + 1)) + LOSE_MIN_PTS;
+
+//     return [win_pts, lose_pts];
+// };

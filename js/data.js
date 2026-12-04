@@ -337,6 +337,7 @@ const base_questions = [
     "What, if anything, influenced which box you chose?",
     "On average, which box did you think had the greater chance of paying out?",
     "Did you think either box's chances of paying out changed during the game?",
+    "Did you notice the typos in the positive and negative sentences? If so, what were they?",
 ];
 
 const ior_questions = [

@@ -1,7 +1,7 @@
 function buildQuestionTrials() {
     const trials = [];
 
-    trials.push(buildOpenQuestion(base_questions[0]));
+    trials.push(buildOpenQuestion(base_questions[0], "choice_influence"));
     trials.push(buildSliderQuestion(
         base_questions[1],
         ["Left box", "Neither", "Right box"],
@@ -12,6 +12,7 @@ function buildQuestionTrials() {
         ["Definitely stayed the same", "Definitely changed"],
         "payout_change",
     ));
+    trials.push(buildOpenQuestion(base_questions[3], "noticed_typos"));
 
     for (let i = 0; i < ior_questions.length; i++) {
         trials.push(buildSliderQuestion(
@@ -24,7 +25,7 @@ function buildQuestionTrials() {
     return trials;
 }
 
-function buildOpenQuestion(question) {
+function buildOpenQuestion(question, name) {
     return {
         type: jsPsychSurveyText,
         questions: [
@@ -33,10 +34,11 @@ function buildOpenQuestion(question) {
                 rows: 5,
                 columns: 60,
                 required: true,
-                name: "choice_influence",
+                name: name,
             },
         ],
         data: {
+            question_name: name,
             question_text: question,
         },
     };
