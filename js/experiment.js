@@ -26,10 +26,10 @@ function startExperiment() {
     });
 
     const timeline = [];
-    // timeline.push(buildReadingInstructions());
-    // timeline.push(...buildSentenceTrials(jsPsych));
-    // timeline.push(buildChoiceInstructions());
-    // timeline.push(...buildReversalTrials(jsPsych));
+    timeline.push(buildReadingInstructions());
+    timeline.push(...buildSentenceTrials(jsPsych));
+    timeline.push(buildChoiceInstructions());
+    timeline.push(...buildReversalTrials(jsPsych));
     timeline.push(buildQuestionInstructions());
     timeline.push(...buildQuestionTrials());
 
