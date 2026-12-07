@@ -1,4 +1,4 @@
-const WIN_CHANCE = 0.8
+const WIN_CHANCE = 0.75
 const WIN_MAX_PTS = 100
 const WIN_MIN_PTS = 20
 const LOSE_MAX_PTS = -20
@@ -13,9 +13,10 @@ let totalPoints = 0;
 function buildReversalTrials(jsPsych) {
     let trials = [];
     totalPoints = 0;
+    const initialBetter = Math.random() < 0.5 ? "j" : "z";
 
     for (let i = 0; i < TRIAL_COUNT; i++) {
-        trials.push(buildChoiceScreen(i));
+        trials.push(buildChoiceScreen(i, initialBetter));
         trials.push(buildOutcomeScreen(jsPsych));
     };
 
@@ -24,12 +25,14 @@ function buildReversalTrials(jsPsych) {
 
 
 // Choice Display Helper Functions
-function buildChoiceScreen(trialIndex) {
+function buildChoiceScreen(trialIndex, initialBetter) {
     const beforeSwitch = trialIndex < REVERSAL_TRIAL_NUM;
-    const zChance = beforeSwitch ? WIN_CHANCE : 1 - WIN_CHANCE;
+    const zStartsAhead = initialBetter === "z";
+    const zChance = (beforeSwitch === zStartsAhead) ? WIN_CHANCE : 1 - WIN_CHANCE;
     const jChance = 1 - zChance;
     const firstFlippedTrial = trialIndex === REVERSAL_TRIAL_NUM;
-    const [left, right] = drawPoints(zChance, firstFlippedTrial);
+    const forcedLoss = firstFlippedTrial ? initialBetter : null;
+    const [left, right] = drawPoints(zChance, forcedLoss);
 
     return {
         type: jsPsychHtmlButtonResponse,
@@ -45,6 +48,7 @@ function buildChoiceScreen(trialIndex) {
             right_symbol: "j",
             left_chance: zChance,
             right_chance: jChance,
+            initial_better: initialBetter,
             left_won: left.won,
             right_won: right.won,
             left_points: left.points,
@@ -83,9 +87,14 @@ function buildOutcomeScreen(jsPsych) {
 }
 
 // Reward Calculation Helper Functions
-function drawPoints(chance, forceLeftLoss) {
+function drawPoints(leftChance, forcedLoss) {
     const [win_pts, lose_pts] = getRewards();
-    const leftWon = forceLeftLoss ? false : Math.random() < chance;
+    let leftWon = Math.random() < leftChance;
+    if (forcedLoss === "z") {
+        leftWon = false;
+    } else if (forcedLoss === "j") {
+        leftWon = true;
+    }
     return [
         { won: leftWon, points: leftWon ? win_pts : lose_pts },
         { won: !leftWon, points: leftWon ? lose_pts : win_pts },
