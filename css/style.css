@@ -50,9 +50,26 @@ p.jspsych-survey-text {
 }
 
 .sentence {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
     margin-top: 0;
     margin-bottom: 1.5rem;
     font-size: 1.6rem;
+    vertical-align: middle;
+}
+
+.sentence-face {
+    flex: 0 0 1.7rem;
+    width: 1.7rem;
+    font-size: 1.7rem;
+    line-height: 1;
+    text-align: center;
+}
+
+.typo {
+    font-weight: 700;
 }
 
 .question,

@@ -33,9 +33,10 @@ function buildSentenceTrials(jsPsych) {
 
 // Sentence Display Helper Functions
 function buildSentenceScreen(sentence, tone) {
+    const face = tone === "positive" ? "🙂" : "🙁";
     return {
         type: jsPsychHtmlButtonResponse,
-        stimulus: `<p class="task-prompt">Read the sentence.</p><p class="sentence">${sentence}</p>`,
+        stimulus: `<p class="task-prompt">Read the sentence.</p><p class="sentence"><span class="sentence-face">${face}</span><span class="sentence-text">${emphasizeTypo(sentence, tone)}</span></p>`,
         choices: ["Continue"],
         enable_button_after: 2000,
         data: {
@@ -87,6 +88,15 @@ function getSentencePair(positive_array, negative_array, question = false) {
     else {
         return [[positive_sentence, negative_sentence]];
     };
+};
+
+function emphasizeTypo(sentence, tone) {
+    const letter = tone === "positive" ? "z" : "j";
+    const index = sentence.indexOf(letter);
+    if (index === -1) {
+        return sentence;
+    }
+    return `${sentence.slice(0, index)}<strong class="typo">${letter}</strong>${sentence.slice(index + 1)}`;
 };
 
 function randomSentence(sentences) {
