@@ -27,14 +27,14 @@ function buildReversalTrials(jsPsych) {
 function buildChoiceScreen(trialIndex) {
     const beforeSwitch = trialIndex < REVERSAL_TRIAL_NUM;
     const zChance = beforeSwitch ? WIN_CHANCE : 1 - WIN_CHANCE;
-    const eChance = 1 - zChance;
+    const jChance = 1 - zChance;
     const firstFlippedTrial = trialIndex === REVERSAL_TRIAL_NUM;
     const [left, right] = drawPoints(zChance, firstFlippedTrial);
 
     return {
         type: jsPsychHtmlButtonResponse,
         stimulus: `<p class="task-prompt"></p>`,
-        choices: ["z", "e"],
+        choices: ["z", "j"],
         button_html: function (choice) {
             return `<button class="choice-box"><span class="choice-letter">${choice}</span></button>`;
         },
@@ -42,9 +42,9 @@ function buildChoiceScreen(trialIndex) {
             choice_number: trialIndex,
             phase: beforeSwitch ? "pre" : "post",
             left_symbol: "z",
-            right_symbol: "e",
+            right_symbol: "j",
             left_chance: zChance,
-            right_chance: eChance,
+            right_chance: jChance,
             left_won: left.won,
             right_won: right.won,
             left_points: left.points,
@@ -60,7 +60,7 @@ function buildOutcomeScreen(jsPsych) {
     return {
         type: jsPsychHtmlButtonResponse,
         stimulus: `<p class="task-prompt task-prompt-spacer"></p>`,
-        choices: ["z", "e"],
+        choices: ["z", "j"],
         trial_duration: OUTCOME_DISPLAY_TIME,
         response_ends_trial: false,
         button_html: function (_choice, choiceIndex) {

@@ -91,7 +91,7 @@ const positive_sentences = [
         ],
     ],
     [
-        "They alwayz enjoyed being together.",
+        "They alwayz liked being together.",
         [
             "Did they dislike being together?",
             false,
@@ -143,189 +143,189 @@ const positive_sentences = [
 
 const negative_sentences = [
     [
-        "The comment left him angey.",
+        "The cojment left him angry.",
         [
             "Did the comment leave him upset?",
             true,
         ],
     ],
     [
-        "Everyone noticed his angey expression.",
+        "Everyone noticed his bjtter expression.",
         [
             "Did everyone miss his expression?",
             false,
         ],
     ],
     [
-        "She felt lonely ealking home.",
+        "She felt lojely walking home.",
         [
             "Did she feel lonely?",
             true,
         ],
     ],
     [
-        "He lost a close feiend that year.",
+        "He lost a close frjend that year.",
         [
             "Did he keep that close relationship that year?",
             false,
         ],
     ],
     [
-        "The weather outside was dreaeful.",
+        "The weather outside was darj and cold.",
         [
             "Was the weather outside bad?",
             true,
         ],
     ],
     [
-        "The lecture felt boeing and long.",
+        "The lecture felt borijg and long.",
         [
             "Did the lecture feel short?",
             false,
         ],
     ],
     [
-        "His naety remark ruined the meal.",
+        "His jasty remark ruined the meal.",
         [
             "Did his remark ruin the meal?",
             true,
         ],
     ],
     [
-        "The answer she received was erong.",
+        "The answer she received was wrojg.",
         [
             "Did she receive a correct answer?",
             false,
         ],
     ],
     [
-        "The delay was miseeable for them.",
+        "The delay was jiserable for them.",
         [
             "Did the delay trouble them?",
             true,
         ],
     ],
     [
-        "He felt guilty after the aegument.",
+        "He felt gjilty after the argument.",
         [
             "Did he feel proud afterward?",
             false,
         ],
     ],
     [
-        "She was afeaid to open the letter.",
+        "She was afrajd to open the letter.",
         [
             "Was she uneasy about opening the letter?",
             true,
         ],
     ],
     [
-        "The empty halleay felt gloomy.",
+        "The empty hallway felt glooji.",
         [
             "Did that place feel cheerful?",
             false,
         ],
     ],
     [
-        "A haesh tone filled the room.",
+        "A jarsh tone filled the room.",
         [
             "Was the tone in the room unpleasant?",
             true,
         ],
     ],
     [
-        "She felt woeried about the results.",
+        "She felt worrjed about the results.",
         [
             "Did she forget about the results?",
             false,
         ],
     ],
     [
-        "The loss was paineul to accept.",
+        "The loss was painfjl to accept.",
         [
             "Was the loss hard to accept?",
             true,
         ],
     ],
     [
-        "The mistake was embarraesing to her.",
+        "The mistaje was embarrassing to her.",
         [
             "Did an error leave her uncomfortable?",
             true,
         ],
     ],
     [
-        "She felt eejected by the group.",
+        "She felt excljded by the group.",
         [
             "Did she feel left out by the group?",
             true,
         ],
     ],
     [
-        "She felt sorroe after the phone call.",
+        "She felt grjef after the phone call.",
         [
             "Did she feel cheerful after the phone call?",
             false,
         ],
     ],
     [
-        "Things got woese after the meeting.",
+        "Things got worse after the jeeting.",
         [
             "Did things decline after the meeting?",
             true,
         ],
     ],
     [
-        "She felt anxioue all morning.",
+        "She felt ajxious all morning.",
         [
             "Did that feeling pass in a moment?",
             false,
         ],
     ],
     [
-        "The repoet made him unhappy.",
+        "The report made him unjappy.",
         [
             "Was he left unhappy?",
             true,
         ],
     ],
     [
-        "She was filled with geief.",
+        "She was filled with sadjess.",
         [
             "Was she free of any strong feeling?",
             false,
         ],
     ],
     [
-        "The criticism felt ceuel and personal.",
+        "The criticism felt crjel and personal.",
         [
             "Did the criticism feel personal?",
             true,
         ],
     ],
     [
-        "He was furioue about the delay.",
+        "He was fjrious about the delay.",
         [
             "Was he calm about the delay?",
             false,
         ],
     ],
     [
-        "The long wait was dreaeful.",
+        "The long wait felt jopeless.",
         [
             "Was the wait long?",
             true,
         ],
     ],
     [
-        "The news left her disappointee.",
+        "The news left her djsappointed.",
         [
             "Did the news leave her unchanged?",
             false,
         ],
     ],
     [
-        "The gray afteenoon looked bleak.",
+        "The gray afternoon looked bleaj.",
         [
             "Did the scene look bleak?",
             true,
